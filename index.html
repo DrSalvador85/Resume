@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" id="htmlLang">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">رزومه ابوالفضل سخنگو</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --shadow: rgba(37, 99, 235, 0.12);
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-fa: 'Vazirmatn', sans-serif;
+            --font-en: 'Inter', sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --primary: #60a5fa;
+            --primary-light: #1e293b;
+            --text: #f1f5f9;
+            --text-light: #cbd5e1;
+            --bg: #0f172a;
+            --white: #1e293b;
+            --border: #334155;
+            --shadow: rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-fa);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            padding: 15px;
+            min-height: 100vh;
+            transition: var(--transition);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        [dir="ltr"] {
+            font-family: var(--font-en);
+        }
+
+        .theme-wave {
+            position: fixed;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0;
+            transition: width 0.8s ease, height 0.8s ease, opacity 0.8s ease;
+        }
+
+        .theme-wave.active { 
+            width: 3000px; 
+            height: 3000px; 
+            opacity: 0.15; 
+        }
+
+        .loader-wrapper {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: var(--white);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .loader {
+            width: 60px; height: 60px;
+            border: 5px solid #f3f4f6;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin { 
+            0% { transform: rotate(0deg); } 
+            100% { transform: rotate(360deg); } 
+        }
+
+        .loaded .loader-wrapper { 
+            opacity: 0; 
+            visibility: hidden; 
+            pointer-events: none; 
+        }
+        .loaded .container { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+
+        .btn-group {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        [dir="ltr"] .btn-group { 
+            left: auto; 
+            right: 16px; 
+        }
+
+        .btn {
+            background: rgba(255,255,255,0.25);
+            border: 2px solid rgba(255,255,255,0.3);
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 20px;
+            color: white; backdrop-filter: blur(12px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: var(--transition); overflow: hidden;
+        }
+
+        .btn::before {
+            content: ''; position: absolute;
+            top: 50%; left: 50%; width: 0; height: 0;
+            background: rgba(255,255,255,0.4);
+            border-radius: 50%; transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .btn:active::before { 
+            width: 300px; 
+            height: 300px; 
+        }
+        .btn:hover { 
+            background: rgba(255,255,255,0.35); 
+            transform: scale(1.1); 
+        }
+
+        .container {
+            max-width: 900px; margin: 20px auto;
+            background: var(--white); border-radius: 16px;
+            overflow: hidden; box-shadow: 0 20px 40px var(--shadow);
+            opacity: 0; transform: translateY(30px);
+            transition: var(--transition); position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+            color: white; padding: 30px 20px; text-align: center;
+            position: relative; overflow: hidden;
+        }
+
+        .header h1 { 
+            font-size: 32px; 
+            font-weight: 700; 
+            margin-bottom: 8px; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3); 
+        }
+        .header p { 
+            font-size: 16px; 
+            opacity: 0.95; 
+            font-weight: 500; 
+            margin-bottom: 20px; 
+        }
+
+        .contact-info {
+            display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex; align-items: center; gap: 8px;
+            padding: 8px 16px; background: rgba(255,255,255,0.18);
+            border-radius: 10px; font-size: 14px; backdrop-filter: blur(4px);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover { 
+            background: rgba(255,255,255,0.28); 
+            transform: translateY(-2px); 
+        }
+
+        .content { 
+            padding: 30px 25px; 
+        }
+        .section-title {
+            font-size: 20px; font-weight: 600; color: var(--primary);
+            margin: 32px 0 16px; position: relative;
+            padding-right: 14px;
+        }
+
+        [dir="ltr"] .section-title { 
+            padding-right: 0; 
+            padding-left: 14px; 
+        }
+        .section-title::before {
+            content: ''; position: absolute; right: 0; top: 50%;
+            transform: translateY(-50%); width: 4px; height: 22px;
+            background: var(--primary); border-radius: 2px;
+        }
+
+        [dir="ltr"] .section-title::before { 
+            right: auto; 
+            left: 0; 
+        }
+
+        .about-text {
+            font-size: 15.5px; color: var(--text-light);
+            background: var(--primary-light); padding: 18px;
+            border-radius: 12px; border-right: 4px solid var(--primary);
+            line-height: 1.9;
+        }
+
+        [dir="ltr"] .about-text { 
+            border-right: none; 
+            border-left: 4px solid var(--primary); 
+        }
+
+        .skills-grid { 
+            display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; 
+        }
+        .tag {
+            background: #dbeafe; color: #1e40af; padding: 7px 14px;
+            border-radius: 8px; font-size: 13px; font-weight: 600;
+            transition: var(--transition); border: 1px solid #bfdbfe;
+        }
+
+        .tag:hover { 
+            background: var(--primary); 
+            color: white; 
+            transform: translateY(-2px); 
+        }
+
+        [data-theme="dark"] .tag {
+            background: #1e40af; color: #dbeafe; border: 1px solid #60a5fa;
+        }
+
+        [data-theme="dark"] .tag:hover {
+            background: #60a5fa; color: #1e293b;
+        }
+
+        .item { 
+            margin-bottom: 22px; 
+            padding-bottom: 18px; 
+            border-bottom: 1px dashed var(--border); 
+        }
+        .item:last-child { 
+            border-bottom: none; 
+            padding-bottom: 0; 
+        }
+
+        .item-title { 
+            font-weight: 600; 
+            color: var(--text); 
+            font-size: 17px; 
+            margin-bottom: 6px; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        }
+        .item-title i { 
+            color: var(--primary); 
+            font-size: 17px; 
+        }
+        .item-subtitle { 
+            color: var(--text-light); 
+            font-size: 14.5px; 
+            margin-bottom: 8px; 
+        }
+        .item-desc, .no-experience { 
+            color: #94a3b8; 
+            font-size: 15px; 
+            line-height: 1.8; 
+        }
+        .no-experience { 
+            font-style: italic; 
+        }
+
+        @media (max-width: 768px) {
+            .btn-group { top: 14px; left: 14px; gap: 8px; }
+            [dir="ltr"] .btn-group { left: auto; right: 14px; }
+            .btn { width: 46px; height: 46px; font-size: 18px; }
+        }
+
+        @media (max-width: 480px) {
+            .btn-group { top: 12px; left: 12px; gap: 6px; }
+            [dir="ltr"] .btn-group { left: auto; right: 12px; }
+            .btn { width: 44px; height: 44px; }
+        }
+
+        @media print {
+            .loader-wrapper, .btn-group, .theme-wave { display: none !important; }
+            body { background: white; color: black; padding: 0; }
+            .container { box-shadow: none; opacity: 1; transform: none; margin: 0; border-radius: 0; }
+        }
+    </style>
+</head>
+<body class="loading">
+
+    <div class="theme-wave" id="themeWave"></div>
+
+    <div class="loader-wrapper">
+        <div class="loader"></div>
+        <div class="loader-text" id="loaderText">در حال بارگذاری...</div>
+    </div>
+
+    <div class="container">
+        <div class="btn-group">
+            <button class="btn" id="downloadBtn" aria-label="دانلود PDF">
+                <i class="fas fa-download"></i>
+            </button>
+            <button class="btn" id="themeToggle" aria-label="تغییر تم">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="btn" id="langToggle" aria-label="تغییر زبان">
+                <i class="fas fa-globe"></i>
+            </button>
+        </div>
+
+        <div class="header">
+            <h1 id="name">ابوالفضل سخنگو</h1>
+            <p id="title">برنامه‌نویس | توسعه‌دهنده وب | پایتون | عکاس</p>
+            <div class="contact-info">
+                <div class="contact-item"><i class="fas fa-envelope"></i><span>xherox2007@gmail.com</span></div>
+                <div class="contact-item"><i class="fas fa-phone"></i><span>+98 933 783 0379</span></div>
+                <div class="contact-item"><i class="fab fa-github"></i><span>github.com/DrSalvador85</span></div>
+            </div>
+        </div>
+
+        <div class="content" id="resumeContent">
+            <h2 class="section-title" id="aboutTitle">درباره من</h2>
+            <p class="about-text" id="aboutText">
+                توسعه‌دهنده مشتاق و متخصص در طراحی و پیاده‌سازی وب‌اپلیکیشن‌ها و نرم‌افزارهای پایتون. تمرکز بر کدنویسی تمیز، بهینه و ارائه تجربه کاربری عالی.
+            </p>
+
+            <h2 class="section-title" id="skillsTitle">مهارت‌ها</h2>
+            <div class="skills-grid">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">Python</span>
+                <span class="tag">Laravel</span>
+                <span class="tag">Git</span>
+                <span class="tag">عکاسی</span>
+            </div>
+
+            <h2 class="section-title" id="expTitle">سوابق شغلی</h2>
+            <div class="item">
+                <div class="item-title"><i class="fas fa-briefcase"></i><span id="expJob">توسعه‌دهنده وب و پایتون</span></div>
+                <p class="no-experience" id="expText">در حال حاضر در جستجوی فرصت‌های شغلی هستم</p>
+            </div>
+
+            <h2 class="section-title" id="eduTitle">تحصیلات</h2>
+            <div class="item">
+                <div class="item-title"><i class="fas fa-graduation-cap"></i><span id="eduDegree">پایه دوازدهم</span></div>
+                <div class="item-subtitle" id="eduSchool">هنرستان فنی و حرفه‌ای امیرکبیر</div>
+            </div>
+
+            <h2 class="section-title" id="projTitle">پروژه‌های شاخص</h2>
+            <div class="item">
+                <div class="item-title"><i class="fas fa-code"></i><span id="projName">سیستم مدیریت کتابخانه (Laravel + MySQL)</span></div>
+                <p class="item-desc" id="projDesc">
+                    طراحی و پیاده‌سازی کامل سیستم مدیریت کتابخانه با قابلیت‌های جستجو، امانت‌گیری، رزرو، پنل مدیریت و اتوماسیون فرآیندها.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const langData = {
+            fa: {
+                dir: 'rtl', lang: 'fa',
+                title: 'رزومه ابوالفضل سخنگو',
+                loader: 'در حال بارگذاری...',
+                name: 'ابوالفضل سخنگو',
+                job: 'برنامه‌نویس | توسعه‌دهنده وب | پایتون | عکاس',
+                aboutTitle: 'درباره من',
+                aboutText: 'توسعه‌دهنده مشتاق و متخصص در طراحی و پیاده‌سازی وب‌اپلیکیشن‌ها و نرم‌افزارهای پایتون. تمرکز بر کدنویسی تمیز، بهینه و ارائه تجربه کاربری عالی.',
+                skillsTitle: 'مهارت‌ها',
+                expTitle: 'سوابق شغلی',
+                expJob: 'توسعه‌دهنده وب و پایتون',
+                expText: 'در حال حاضر در جستجوی فرصت‌های شغلی هستم',
+                eduTitle: 'تحصیلات',
+                eduDegree: 'پایه دوازدهم',
+                eduSchool: 'هنرستان فنی و حرفه‌ای امیرکبیر',
+                projTitle: 'پروژه‌های شاخص',
+                projName: 'سیستم مدیریت کتابخانه (Laravel + MySQL)',
+                projDesc: 'طراحی و پیاده‌سازی کامل سیستم مدیریت کتابخانه با قابلیت‌های جستجو، امانت‌گیری، رزرو، پنل مدیریت و اتوماسیون فرآیندها.',
+                pdfName: 'رزومه_ابوالفضل_سخنگو.pdf'
+            },
+            en: {
+                dir: 'ltr', lang: 'en',
+                title: 'Abolfazl Sokhango – Resume',
+                loader: 'Loading...',
+                name: 'Abolfazl Sokhango',
+                job: 'Web Developer | Python Developer | Photographer',
+                aboutTitle: 'About Me',
+                aboutText: 'Passionate developer skilled in building web applications and Python software. Committed to clean code, performance optimization, and delivering exceptional user experiences.',
+                skillsTitle: 'Skills',
+                expTitle: 'Experience',
+                expJob: 'Web & Python Developer',
+                expText: 'Currently seeking professional opportunities',
+                eduTitle: 'Education',
+                eduDegree: '12th Grade Student',
+                eduSchool: 'Amirkabir Technical High School',
+                projTitle: 'Key Projects',
+                projName: 'Library Management System (Laravel + MySQL)',
+                projDesc: 'Full-featured library system with search, borrowing, reservation, admin panel, and automated workflows.',
+                pdfName: 'Abolfazl_Sokhango_Resume.pdf'
+            }
+        };
+
+        const elements = {
+            pageTitle: document.getElementById('pageTitle'),
+            loaderText: document.getElementById('loaderText'),
+            name: document.getElementById('name'),
+            title: document.getElementById('title'),
+            aboutTitle: document.getElementById('aboutTitle'),
+            aboutText: document.getElementById('aboutText'),
+            skillsTitle: document.getElementById('skillsTitle'),
+            expTitle: document.getElementById('expTitle'),
+            expJob: document.getElementById('expJob'),
+            expText: document.getElementById('expText'),
+            eduTitle: document.getElementById('eduTitle'),
+            eduDegree: document.getElementById('eduDegree'),
+            eduSchool: document.getElementById('eduSchool'),
+            projTitle: document.getElementById('projTitle'),
+            projName: document.getElementById('projName'),
+            projDesc: document.getElementById('projDesc')
+        };
+
+        function setLanguage(lang) {
+            const data = langData[lang];
+            document.documentElement.dir = data.dir;
+            document.documentElement.lang = data.lang;
+            document.body.style.fontFamily = lang === 'fa' ? 'var(--font-fa)' : 'var(--font-en)';
+
+            Object.keys(elements).forEach(key => {
+                if (elements[key]) elements[key].textContent = data[key] || '';
+            });
+
+            document.title = data.title;
+            localStorage.setItem('lang', lang);
+        }
+
+        // --- Loading ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.body.classList.remove('loading');
+                document.body.classList.add('loaded');
+            }, 800);
+        });
+
+        // --- Language Toggle (درست شده!) ---
+        let currentLang = localStorage.getItem('lang') || 'fa';
+        setLanguage(currentLang);
+
+        document.getElementById('langToggle').addEventListener('click', () => {
+            currentLang = currentLang === 'fa' ? 'en' : 'fa';
+            setLanguage(currentLang);
+        });
+
+        // --- Theme Toggle ---
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const wave = document.getElementById('themeWave');
+        const themeIcon = themeToggle.querySelector('i');
+
+        if (localStorage.getItem('theme') === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const rect = themeToggle.getBoundingClientRect();
+            wave.style.left = (rect.left + rect.width / 2) + 'px';
+            wave.style.top = (rect.top + rect.height / 2) + 'px';
+            wave.classList.add('active');
+
+            setTimeout(() => {
+                if (body.hasAttribute('data-theme')) {
+                    body.removeAttribute('data-theme');
+                    themeIcon.classList.replace('fa-sun', 'fa-moon');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    body.setAttribute('data-theme', 'dark');
+                    themeIcon.classList.replace('fa-moon', 'fa-sun');
+                    localStorage.setItem('theme', 'dark');
+                }
+                wave.classList.remove('active');
+            }, 400);
+        });
+
+        // --- Download PDF ---
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const lang = localStorage.getItem('lang') || 'fa';
+            const opt = {
+                margin: [0.5, 0.5, 0.5, 0.5],
+                filename: langData[lang].pdfName,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(document.getElementById('resumeContent')).save();
+        });
+    </script>
+</body>
+</html>

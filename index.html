@@ -10,12 +10,15 @@
     <style>
         :root {
             --primary: #2563eb;
+            --primary-strong: #1d4ed8;
+            --accent: #38bdf8;
             --primary-light: #eff6ff;
-            --text: #1e293b;
-            --text-light: #64748b;
-            --bg: #f8fafc;
-            --white: #ffffff;
-            --border: #e2e8f0;
+            --text: #0f172a;
+            --text-light: #5f6b83;
+            --bg: #f4f7fb;
+            --surface: #ffffff;
+            --card-surface: #ffffff;
+            --border: rgba(226, 232, 240, 0.9);
             --shadow: rgba(37, 99, 235, 0.12);
             --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             --font-fa: 'Vazirmatn', sans-serif;
@@ -24,13 +27,16 @@
 
         [data-theme="dark"] {
             --primary: #60a5fa;
-            --primary-light: #1e293b;
-            --text: #f1f5f9;
-            --text-light: #cbd5e1;
-            --bg: #0f172a;
-            --white: #1e293b;
-            --border: #334155;
-            --shadow: rgba(0, 0, 0, 0.4);
+            --primary-strong: #1e3a8a;
+            --accent: #fcd34d;
+            --primary-light: #172033;
+            --text: #e2e8f0;
+            --text-light: #94a3b8;
+            --bg: #050c1c;
+            --surface: #0f172a;
+            --card-surface: #111f3a;
+            --border: rgba(59, 73, 99, 0.8);
+            --shadow: rgba(0, 0, 0, 0.7);
         }
 
         * {
@@ -152,30 +158,55 @@
         }
 
         .container {
-            max-width: 900px; margin: 20px auto;
-            background: var(--white); border-radius: 16px;
-            overflow: hidden; box-shadow: 0 20px 40px var(--shadow);
+            max-width: 960px; margin: 30px auto;
+            background: radial-gradient(circle at top, rgba(37,99,235,0.12), transparent 55%),
+                        var(--surface);
+            border-radius: 24px;
+            overflow: hidden; box-shadow: 0 30px 70px rgba(15,23,42,0.18);
             opacity: 0; transform: translateY(30px);
             transition: var(--transition); position: relative;
+            border: 1px solid var(--border);
+        }
+
+        .glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(96,165,250,0.25), transparent 45%),
+                        radial-gradient(circle at 80% 0%, rgba(37,99,235,0.15), transparent 40%);
+            pointer-events: none;
+            opacity: 0.5;
         }
 
         .header {
-            background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
-            color: white; padding: 30px 20px; text-align: center;
+            background: linear-gradient(135deg, var(--primary-strong) 0%, var(--primary) 50%, var(--accent) 100%);
+            color: white; padding: 40px 30px; text-align: center;
             position: relative; overflow: hidden;
         }
 
+        .header::after {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 50%;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            filter: blur(10px);
+        }
+
         .header h1 { 
-            font-size: 32px; 
+            font-size: 36px; 
             font-weight: 700; 
-            margin-bottom: 8px; 
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3); 
+            margin-bottom: 10px; 
+            text-shadow: 0 8px 30px rgba(0,0,0,0.35); 
         }
         .header p { 
-            font-size: 16px; 
+            font-size: 18px; 
             opacity: 0.95; 
             font-weight: 500; 
-            margin-bottom: 20px; 
+            margin-bottom: 24px; 
         }
 
         .contact-info {
@@ -194,8 +225,58 @@
             transform: translateY(-2px); 
         }
 
+        .floating-stats {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 12px 24px;
+            border-radius: 14px;
+            backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            min-width: 130px;
+        }
+
+        .stat-value {
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
         .content { 
-            padding: 30px 25px; 
+            padding: 40px 35px; 
+        }
+
+        .section-card {
+            background: var(--card-surface);
+            border-radius: 18px;
+            padding: 24px 28px;
+            border: 1px solid var(--border);
+            box-shadow: 0 18px 35px rgba(15,23,42,0.08);
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            border: 1px solid transparent;
+            background: linear-gradient(135deg, rgba(37,99,235,0.08), transparent);
+            z-index: -1;
         }
         .section-title {
             font-size: 20px; font-weight: 600; color: var(--primary);
@@ -228,6 +309,12 @@
         [dir="ltr"] .about-text { 
             border-right: none; 
             border-left: 4px solid var(--primary); 
+        }
+
+        .contact-number {
+            font-family: var(--font-en);
+            direction: ltr;
+            unicode-bidi: embed;
         }
 
         .skills-grid { 
@@ -290,10 +377,66 @@
             font-style: italic; 
         }
 
+        [data-theme="dark"] .glow {
+            background: radial-gradient(circle at 20% 20%, rgba(96,165,250,0.18), transparent 40%),
+                        radial-gradient(circle at 75% 25%, rgba(15,118,110,0.18), transparent 45%);
+        }
+
+        [data-theme="dark"] .contact-item {
+            background: rgba(15,23,42,0.55);
+            border: 1px solid rgba(96,165,250,0.4);
+        }
+
+        [data-theme="dark"] .contact-item:hover {
+            background: rgba(30,41,59,0.75);
+        }
+
+        [data-theme="dark"] .stat-card {
+            background: rgba(15,23,42,0.65);
+            border: 1px solid rgba(94, 234, 212, 0.4);
+        }
+
+        [data-theme="dark"] .section-card {
+            box-shadow: 0 25px 50px rgba(0,0,0,0.55);
+        }
+
+        [data-theme="dark"] .section-card::after {
+            background: linear-gradient(135deg, rgba(94,234,212,0.12), transparent);
+        }
+
         @media (max-width: 768px) {
             .btn-group { top: 14px; left: 14px; gap: 8px; }
             [dir="ltr"] .btn-group { left: auto; right: 14px; }
             .btn { width: 46px; height: 46px; font-size: 18px; }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                margin: 20px 12px;
+                border-radius: 20px;
+            }
+            .header {
+                padding: 32px 20px;
+            }
+            .floating-stats {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .stat-card {
+                width: 100%;
+                text-align: center;
+            }
+            .contact-info {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .content {
+                padding: 28px 18px;
+            }
+            .skills-grid {
+                justify-content: center;
+            }
         }
 
         @media (max-width: 480px) {
@@ -318,7 +461,8 @@
         <div class="loader-text" id="loaderText">در حال بارگذاری...</div>
     </div>
 
-    <div class="container">
+        <div class="container">
+        <span class="glow" aria-hidden="true"></span>
         <div class="btn-group">
             <button class="btn" id="downloadBtn" aria-label="دانلود PDF">
                 <i class="fas fa-download"></i>
@@ -334,48 +478,72 @@
         <div class="header">
             <h1 id="name">ابوالفضل سخنگو</h1>
             <p id="title">برنامه‌نویس | توسعه‌دهنده وب | پایتون | عکاس</p>
+
+            <div class="floating-stats">
+                <div class="stat-card">
+                    <span class="stat-value" id="statProjectsValue">4+</span>
+                    <span class="stat-label" id="statProjectsLabel">پروژه شاخص</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="statLanguagesValue">3</span>
+                    <span class="stat-label" id="statLanguagesLabel">زبان برنامه‌نویسی</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="statQualityValue">100%</span>
+                    <span class="stat-label" id="statQualityLabel">تعهد به کیفیت</span>
+                </div>
+            </div>
             <div class="contact-info">
                 <div class="contact-item"><i class="fas fa-envelope"></i><span>xherox2007@gmail.com</span></div>
-                <div class="contact-item"><i class="fas fa-phone"></i><span>+98 933 783 0379</span></div>
+                <div class="contact-item"><i class="fas fa-phone"></i><span class="contact-number" dir="ltr">+98 933 783 0379</span></div>
                 <div class="contact-item"><i class="fab fa-github"></i><span>github.com/DrSalvador85</span></div>
             </div>
         </div>
 
         <div class="content" id="resumeContent">
-            <h2 class="section-title" id="aboutTitle">درباره من</h2>
-            <p class="about-text" id="aboutText">
-                توسعه‌دهنده مشتاق و متخصص در طراحی و پیاده‌سازی وب‌اپلیکیشن‌ها و نرم‌افزارهای پایتون. تمرکز بر کدنویسی تمیز، بهینه و ارائه تجربه کاربری عالی.
-            </p>
-
-            <h2 class="section-title" id="skillsTitle">مهارت‌ها</h2>
-            <div class="skills-grid">
-                <span class="tag">HTML5</span>
-                <span class="tag">CSS3</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">Python</span>
-                <span class="tag">Laravel</span>
-                <span class="tag">Git</span>
-                <span class="tag">عکاسی</span>
-            </div>
-
-            <h2 class="section-title" id="expTitle">سوابق شغلی</h2>
-            <div class="item">
-                <div class="item-title"><i class="fas fa-briefcase"></i><span id="expJob">توسعه‌دهنده وب و پایتون</span></div>
-                <p class="no-experience" id="expText">در حال حاضر در جستجوی فرصت‌های شغلی هستم</p>
-            </div>
-
-            <h2 class="section-title" id="eduTitle">تحصیلات</h2>
-            <div class="item">
-                <div class="item-title"><i class="fas fa-graduation-cap"></i><span id="eduDegree">پایه دوازدهم</span></div>
-                <div class="item-subtitle" id="eduSchool">هنرستان فنی و حرفه‌ای امیرکبیر</div>
-            </div>
-
-            <h2 class="section-title" id="projTitle">پروژه‌های شاخص</h2>
-            <div class="item">
-                <div class="item-title"><i class="fas fa-code"></i><span id="projName">سیستم مدیریت کتابخانه (Laravel + MySQL)</span></div>
-                <p class="item-desc" id="projDesc">
-                    طراحی و پیاده‌سازی کامل سیستم مدیریت کتابخانه با قابلیت‌های جستجو، امانت‌گیری، رزرو، پنل مدیریت و اتوماسیون فرآیندها.
+            <div class="section-card">
+                <h2 class="section-title" id="aboutTitle">درباره من</h2>
+                <p class="about-text" id="aboutText">
+                    توسعه‌دهنده مشتاق و متخصص در طراحی و پیاده‌سازی وب‌اپلیکیشن‌ها و نرم‌افزارهای پایتون. تمرکز بر کدنویسی تمیز، بهینه و ارائه تجربه کاربری عالی.
                 </p>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title" id="skillsTitle">مهارت‌ها</h2>
+                <div class="skills-grid">
+                    <span class="tag">HTML5</span>
+                    <span class="tag">CSS3</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">Laravel</span>
+                    <span class="tag">Git</span>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title" id="expTitle">سوابق شغلی</h2>
+                <div class="item">
+                    <div class="item-title"><i class="fas fa-briefcase"></i><span id="expJob">توسعه‌دهنده وب و پایتون</span></div>
+                    <p class="no-experience" id="expText">در حال حاضر در جستجوی فرصت‌های شغلی هستم</p>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title" id="eduTitle">تحصیلات</h2>
+                <div class="item">
+                    <div class="item-title"><i class="fas fa-graduation-cap"></i><span id="eduDegree">پایه دوازدهم</span></div>
+                    <div class="item-subtitle" id="eduSchool">هنرستان فنی و حرفه‌ای امیرکبیر</div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title" id="projTitle">پروژه‌های شاخص</h2>
+                <div class="item">
+                    <div class="item-title"><i class="fas fa-code"></i><span id="projName">سیستم مدیریت کتابخانه (Laravel + MySQL)</span></div>
+                    <p class="item-desc" id="projDesc">
+                        طراحی و پیاده‌سازی کامل سیستم مدیریت کتابخانه با قابلیت‌های جستجو، امانت‌گیری، رزرو، پنل مدیریت و اتوماسیون فرآیندها.
+                    </p>
+                </div>
             </div>
         </div>
     </div>
@@ -391,6 +559,12 @@
                 aboutTitle: 'درباره من',
                 aboutText: 'توسعه‌دهنده مشتاق و متخصص در طراحی و پیاده‌سازی وب‌اپلیکیشن‌ها و نرم‌افزارهای پایتون. تمرکز بر کدنویسی تمیز، بهینه و ارائه تجربه کاربری عالی.',
                 skillsTitle: 'مهارت‌ها',
+                statProjectsValue: '4+',
+                statProjectsLabel: 'پروژه شاخص',
+                statLanguagesValue: '3',
+                statLanguagesLabel: 'زبان برنامه‌نویسی',
+                statQualityValue: '100%',
+                statQualityLabel: 'تعهد به کیفیت',
                 expTitle: 'سوابق شغلی',
                 expJob: 'توسعه‌دهنده وب و پایتون',
                 expText: 'در حال حاضر در جستجوی فرصت‌های شغلی هستم',
@@ -411,6 +585,12 @@
                 aboutTitle: 'About Me',
                 aboutText: 'Passionate developer skilled in building web applications and Python software. Committed to clean code, performance optimization, and delivering exceptional user experiences.',
                 skillsTitle: 'Skills',
+                statProjectsValue: '4+',
+                statProjectsLabel: 'Key Projects',
+                statLanguagesValue: '3',
+                statLanguagesLabel: 'Programming Languages',
+                statQualityValue: '100%',
+                statQualityLabel: 'Commitment To Quality',
                 expTitle: 'Experience',
                 expJob: 'Web & Python Developer',
                 expText: 'Currently seeking professional opportunities',
@@ -432,6 +612,12 @@
             aboutTitle: document.getElementById('aboutTitle'),
             aboutText: document.getElementById('aboutText'),
             skillsTitle: document.getElementById('skillsTitle'),
+            statProjectsValue: document.getElementById('statProjectsValue'),
+            statProjectsLabel: document.getElementById('statProjectsLabel'),
+            statLanguagesValue: document.getElementById('statLanguagesValue'),
+            statLanguagesLabel: document.getElementById('statLanguagesLabel'),
+            statQualityValue: document.getElementById('statQualityValue'),
+            statQualityLabel: document.getElementById('statQualityLabel'),
             expTitle: document.getElementById('expTitle'),
             expJob: document.getElementById('expJob'),
             expText: document.getElementById('expText'),
